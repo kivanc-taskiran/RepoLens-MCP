@@ -1,0 +1,61 @@
+{
+  "name": "repolens-mcp",
+  "version": "1.0.0",
+  "description": "TypeScript Static AST Architecture Analyzer, Circular Dependency & Security Auditor — Dual CLI and Model Context Protocol (MCP) Server",
+  "author": "Kıvanç Mete Taşkıran <kivancmetetaskiran@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "repolens": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start:mcp": "node dist/cli.js mcp",
+    "dogfood": "node dist/cli.js scan . --fail-on-critical"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "static-analysis",
+    "ast",
+    "typescript",
+    "architecture",
+    "circular-dependencies",
+    "tarjan-scc",
+    "cyclomatic-complexity",
+    "security-audit",
+    "mermaid"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kivanc-taskiran/RepoLens-MCP.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "typescript": "^5.8.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "vitest": "^3.1.4"
+  }
+}
